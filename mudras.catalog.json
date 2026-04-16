@@ -1,0 +1,444 @@
+[
+  {
+    "id": 0,
+    "name": "Hamsapaksha",
+    "meaning": "Swan feather",
+    "usage": "Graceful movement, flowing action",
+    "history": "Used for gentle motion and decorative gesture phrases.",
+    "image": "/static/mudras/00-hamsapaksha.jpg",
+    "source_image": "dataset/valid/images/yt-DiyqNo2152Q-0007_jpg.rf.431e6af7f2f6d5eac28054285468cf6b.jpg",
+    "source_label": "dataset/valid/labels/yt-DiyqNo2152Q-0007_jpg.rf.431e6af7f2f6d5eac28054285468cf6b.txt",
+    "idealAngles": {
+      "thumb": 30,
+      "index": 160,
+      "middle": 160,
+      "ring": 160,
+      "pinky": 160
+    }
+  },
+  {
+    "id": 1,
+    "name": "Aral",
+    "meaning": "Curved",
+    "usage": "Something bent or curved",
+    "history": "A softer finger line used to suggest curved forms.",
+    "image": "/static/mudras/01-aral.jpg",
+    "source_image": "dataset/valid/images/yt-Ijblv-HLf_U-0003_jpg.rf.95fb57a4b74ab7e9c73fe1a73fff4519.jpg",
+    "source_label": "dataset/valid/labels/yt-Ijblv-HLf_U-0003_jpg.rf.95fb57a4b74ab7e9c73fe1a73fff4519.txt",
+    "idealAngles": {
+      "thumb": 45,
+      "index": 150,
+      "middle": 150,
+      "ring": 110,
+      "pinky": 150
+    }
+  },
+  {
+    "id": 2,
+    "name": "Ardhachandra",
+    "meaning": "Half moon",
+    "usage": "Moon, crescent, grace",
+    "history": "Represents a crescent form with lifted, elegant lines.",
+    "image": "/static/mudras/02-ardhachandra.jpg",
+    "source_image": "dataset/valid/images/0_jpg.rf.b77ca5ee438d629c94db9f2a409a421e.jpg",
+    "source_label": "dataset/valid/labels/0_jpg.rf.b77ca5ee438d629c94db9f2a409a421e.txt",
+    "idealAngles": {
+      "thumb": 30,
+      "index": 180,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 80
+    }
+  },
+  {
+    "id": 3,
+    "name": "Ardhpataka",
+    "meaning": "Half flag",
+    "usage": "Leaves, blade, half-finished flag",
+    "history": "A partial flag gesture often used for descriptive storytelling.",
+    "image": "/static/mudras/03-ardhpataka.jpg",
+    "source_image": "dataset/valid/images/Sadhana-Asamyuta-Hastas-Single-Hand-Gestures-Surasi-Daripa-Bharatanatyam-Dance_215_jpg.rf.655396ba0cc6948c3c6f426232e4bba6.jpg",
+    "source_label": "dataset/valid/labels/Sadhana-Asamyuta-Hastas-Single-Hand-Gestures-Surasi-Daripa-Bharatanatyam-Dance_215_jpg.rf.655396ba0cc6948c3c6f426232e4bba6.txt",
+    "idealAngles": {
+      "thumb": 35,
+      "index": 180,
+      "middle": 180,
+      "ring": 110,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 4,
+    "name": "Bhramara",
+    "meaning": "Bee",
+    "usage": "Bee, humming, spinning",
+    "history": "Conveys a bee or buzzing movement with a compact hand shape.",
+    "image": "/static/mudras/04-bhramara.jpg",
+    "source_image": "dataset/valid/images/2_jpg.rf.47fadc7e18170594e0e1c04465206d0e.jpg",
+    "source_label": "dataset/valid/labels/2_jpg.rf.47fadc7e18170594e0e1c04465206d0e.txt",
+    "idealAngles": {
+      "thumb": 60,
+      "index": 90,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 5,
+    "name": "Chandrakala",
+    "meaning": "Moon crescent",
+    "usage": "Crescent moon, ornament, light",
+    "history": "A refined crescent shape used for delicate visual accents.",
+    "image": "/static/mudras/05-chandrakala.jpg",
+    "source_image": "dataset/valid/images/2_jpg.rf.60cb7143b194728d716901a0c8418f34.jpg",
+    "source_label": "dataset/valid/labels/2_jpg.rf.60cb7143b194728d716901a0c8418f34.txt",
+    "idealAngles": {
+      "thumb": 30,
+      "index": 170,
+      "middle": 170,
+      "ring": 170,
+      "pinky": 70
+    }
+  },
+  {
+    "id": 6,
+    "name": "Chatur",
+    "meaning": "Wise / clever",
+    "usage": "Thinking, counsel, intelligence",
+    "history": "A compact gesture suggesting focus and deliberation.",
+    "image": "/static/mudras/06-chatur.jpg",
+    "source_image": "dataset/valid/images/yt-cbLIch6tYvI-0036_jpg.rf.4078055e7205c9a57ab2bde7a178c7a5.jpg",
+    "source_label": "dataset/valid/labels/yt-cbLIch6tYvI-0036_jpg.rf.4078055e7205c9a57ab2bde7a178c7a5.txt",
+    "idealAngles": {
+      "thumb": 40,
+      "index": 110,
+      "middle": 110,
+      "ring": 110,
+      "pinky": 110
+    }
+  },
+  {
+    "id": 7,
+    "name": "Hansaasya",
+    "meaning": "Swan face",
+    "usage": "Nectar, fine detail, elegance",
+    "history": "A precise pinch-like shape often associated with subtle detail.",
+    "image": "/static/mudras/07-hansaasya.jpg",
+    "source_image": "dataset/valid/images/yt-yuCtpU-5sGk-0027_jpg.rf.8bb08ea82d085bc2c9eb7f73ebb36eb5.jpg",
+    "source_label": "dataset/valid/labels/yt-yuCtpU-5sGk-0027_jpg.rf.8bb08ea82d085bc2c9eb7f73ebb36eb5.txt",
+    "idealAngles": {
+      "thumb": 75,
+      "index": 75,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 8,
+    "name": "Kangul",
+    "meaning": "Bud / sprout",
+    "usage": "Smallness, seed, fine object",
+    "history": "A delicate gesture used for small or fine references.",
+    "image": "/static/mudras/08-kangul.jpg",
+    "source_image": "dataset/valid/images/yt-cbLIch6tYvI-0033_jpg.rf.404d731a055d756377f5dd87d8fe4e85.jpg",
+    "source_label": "dataset/valid/labels/yt-cbLIch6tYvI-0033_jpg.rf.404d731a055d756377f5dd87d8fe4e85.txt",
+    "idealAngles": {
+      "thumb": 50,
+      "index": 170,
+      "middle": 170,
+      "ring": 170,
+      "pinky": 170
+    }
+  },
+  {
+    "id": 9,
+    "name": "Kapitth",
+    "meaning": "Elephant apple",
+    "usage": "Holding, grasping, stylized grip",
+    "history": "A strong but elegant grip-like hand form.",
+    "image": "/static/mudras/09-kapitth.jpg",
+    "source_image": "dataset/valid/images/yt-cbLIch6tYvI-0018_jpg.rf.b2b2ffe2b727e65b61390578751d17dd.jpg",
+    "source_label": "dataset/valid/labels/yt-cbLIch6tYvI-0018_jpg.rf.b2b2ffe2b727e65b61390578751d17dd.txt",
+    "idealAngles": {
+      "thumb": 70,
+      "index": 95,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 10,
+    "name": "Kartarimukh",
+    "meaning": "Scissors face",
+    "usage": "Separation, contrast, lightning",
+    "history": "An expressive crossed-finger gesture used to show division.",
+    "image": "/static/mudras/10-kartarimukh.jpg",
+    "source_image": "dataset/valid/images/2_jpg.rf.930e74b8bf8e1859643a355094755df3.jpg",
+    "source_label": "dataset/valid/labels/2_jpg.rf.930e74b8bf8e1859643a355094755df3.txt",
+    "idealAngles": {
+      "thumb": 40,
+      "index": 80,
+      "middle": 260,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 11,
+    "name": "Katak",
+    "meaning": "Bracelet / clasp",
+    "usage": "Decorative hold, garland, holding flowers",
+    "history": "A neat, balanced hold often used in ornamental phrases.",
+    "image": "/static/mudras/11-katak.jpg",
+    "source_image": "dataset/valid/images/yt-tU4nk9eusWc-0000_jpg.rf.254ab6b59788e2532fbde4e9626dd65c.jpg",
+    "source_label": "dataset/valid/labels/yt-tU4nk9eusWc-0000_jpg.rf.254ab6b59788e2532fbde4e9626dd65c.txt",
+    "idealAngles": {
+      "thumb": 60,
+      "index": 120,
+      "middle": 120,
+      "ring": 120,
+      "pinky": 120
+    }
+  },
+  {
+    "id": 12,
+    "name": "Mayur",
+    "meaning": "Peacock",
+    "usage": "Peacock, beauty, bird",
+    "history": "A two-finger pinch associated with peacock imagery.",
+    "image": "/static/mudras/12-mayur.jpg",
+    "source_image": "dataset/valid/images/Sadhana-Asamyuta-Hastas-Single-Hand-Gestures-Surasi-Daripa-Bharatanatyam-Dance_268_jpg.rf.9372ecdf270d56097073c727fbe57c05.jpg",
+    "source_label": "dataset/valid/labels/Sadhana-Asamyuta-Hastas-Single-Hand-Gestures-Surasi-Daripa-Bharatanatyam-Dance_268_jpg.rf.9372ecdf270d56097073c727fbe57c05.txt",
+    "idealAngles": {
+      "thumb": 85,
+      "index": 85,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 13,
+    "name": "Mrighasheesh",
+    "meaning": "Deer head",
+    "usage": "Deer, softness, alertness",
+    "history": "A graceful gesture suggesting a deer-like outline.",
+    "image": "/static/mudras/13-mrighasheesh.jpg",
+    "source_image": "dataset/valid/images/3_jpg.rf.325cf8c9f1035c781575b8e6342c467e.jpg",
+    "source_label": "dataset/valid/labels/3_jpg.rf.325cf8c9f1035c781575b8e6342c467e.txt",
+    "idealAngles": {
+      "thumb": 45,
+      "index": 150,
+      "middle": 90,
+      "ring": 150,
+      "pinky": 150
+    }
+  },
+  {
+    "id": 14,
+    "name": "Mukul",
+    "meaning": "Bud",
+    "usage": "Flower bud, opening, tenderness",
+    "history": "A bud-like hand shape used for opening imagery.",
+    "image": "/static/mudras/14-mukul.jpg",
+    "source_image": "dataset/valid/images/yt-cbLIch6tYvI-0046_jpg.rf.6b1ff2d575160f510036cf82cc10c264.jpg",
+    "source_label": "dataset/valid/labels/yt-cbLIch6tYvI-0046_jpg.rf.6b1ff2d575160f510036cf82cc10c264.txt",
+    "idealAngles": {
+      "thumb": 70,
+      "index": 90,
+      "middle": 90,
+      "ring": 90,
+      "pinky": 90
+    }
+  },
+  {
+    "id": 15,
+    "name": "Mushti",
+    "meaning": "Fist",
+    "usage": "Strength, holding, firmness",
+    "history": "A closed fist used for force or resolved action.",
+    "image": "/static/mudras/15-mushti.jpg",
+    "source_image": "dataset/valid/images/15_jpg.rf.0f57b28919fdbbd24727b231736d92e7.jpg",
+    "source_label": "dataset/valid/labels/15_jpg.rf.0f57b28919fdbbd24727b231736d92e7.txt",
+    "idealAngles": {
+      "thumb": 110,
+      "index": 110,
+      "middle": 110,
+      "ring": 110,
+      "pinky": 110
+    }
+  },
+  {
+    "id": 16,
+    "name": "Padamkosh",
+    "meaning": "Lotus bud",
+    "usage": "Flower bud, rounded form",
+    "history": "A rounded hand shape suggesting a flower bud or pod.",
+    "image": "/static/mudras/16-padamkosh.jpg",
+    "source_image": "dataset/valid/images/Screenshot_2024-06-08-12-17-37-08_680d03679600f7af0b4c700c6b270fe7_jpg.rf.53b535cd2d1d3299675bb94415bef8f6.jpg",
+    "source_label": "dataset/valid/labels/Screenshot_2024-06-08-12-17-37-08_680d03679600f7af0b4c700c6b270fe7_jpg.rf.53b535cd2d1d3299675bb94415bef8f6.txt",
+    "idealAngles": {
+      "thumb": 60,
+      "index": 115,
+      "middle": 115,
+      "ring": 115,
+      "pinky": 115
+    }
+  },
+  {
+    "id": 17,
+    "name": "Pataka",
+    "meaning": "Flag",
+    "usage": "Sky, mountain, river, forest",
+    "history": "Basic gesture representing vastness and direction.",
+    "image": "/static/mudras/17-pataka.jpg",
+    "source_image": "dataset/valid/images/pa144_jpg.rf.bac04cf25f3a97daffcf2bb9307960ca.jpg",
+    "source_label": "dataset/valid/labels/pa144_jpg.rf.bac04cf25f3a97daffcf2bb9307960ca.txt",
+    "idealAngles": {
+      "thumb": 20,
+      "index": 180,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 18,
+    "name": "Sarpsheesh",
+    "meaning": "Snake hood",
+    "usage": "Snake, protection, alertness",
+    "history": "A lifted, alert gesture evoking a snake hood.",
+    "image": "/static/mudras/18-sarpsheesh.jpg",
+    "source_image": "dataset/valid/images/yt-i6zeVGfCUYk-0005_jpg.rf.6e042cd1e0e8ddb11b6421696a90d0ae.jpg",
+    "source_label": "dataset/valid/labels/yt-i6zeVGfCUYk-0005_jpg.rf.6e042cd1e0e8ddb11b6421696a90d0ae.txt",
+    "idealAngles": {
+      "thumb": 50,
+      "index": 160,
+      "middle": 160,
+      "ring": 90,
+      "pinky": 160
+    }
+  },
+  {
+    "id": 19,
+    "name": "Shikhar",
+    "meaning": "Peak / summit",
+    "usage": "Mountain top, arrow, holding",
+    "history": "A strong upward shape used for peaks or emphasis.",
+    "image": "/static/mudras/19-shikhar.jpg",
+    "source_image": "dataset/valid/images/yt-SRNzt3afnKE-0021_jpg.rf.178d35ac0ad0b47226fc8bb776eb036f.jpg",
+    "source_label": "dataset/valid/labels/yt-SRNzt3afnKE-0021_jpg.rf.178d35ac0ad0b47226fc8bb776eb036f.txt",
+    "idealAngles": {
+      "thumb": 60,
+      "index": 110,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 20,
+    "name": "Shuktund",
+    "meaning": "Parrot beak",
+    "usage": "Bird beak, pointed object",
+    "history": "A pointed gesture often used to suggest a beak or sharp tip.",
+    "image": "/static/mudras/20-shuktund.jpg",
+    "source_image": "dataset/valid/images/yt-Ijblv-HLf_U-0014_jpg.rf.62559b045dee7297209074fd9e2fb2f4.jpg",
+    "source_label": "dataset/valid/labels/yt-Ijblv-HLf_U-0014_jpg.rf.62559b045dee7297209074fd9e2fb2f4.txt",
+    "idealAngles": {
+      "thumb": 75,
+      "index": 75,
+      "middle": 180,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 21,
+    "name": "Sinhamukh",
+    "meaning": "Lion face",
+    "usage": "Boldness, lion, courage",
+    "history": "A sharper gesture with a strong central line.",
+    "image": "/static/mudras/21-sinhamukh.jpg",
+    "source_image": "dataset/valid/images/IMG20240609222500_jpg.rf.10df42b3be7e8eef7dead31e475d9c13.jpg",
+    "source_label": "dataset/valid/labels/IMG20240609222500_jpg.rf.10df42b3be7e8eef7dead31e475d9c13.txt",
+    "idealAngles": {
+      "thumb": 55,
+      "index": 90,
+      "middle": 260,
+      "ring": 180,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 22,
+    "name": "Soochi",
+    "meaning": "Needle",
+    "usage": "Pointing, needle, precision",
+    "history": "A clear pointing shape used to direct attention.",
+    "image": "/static/mudras/22-soochi.jpg",
+    "source_image": "dataset/valid/images/Soochi-4-_jpg.rf.d730689e1aa26fe5970c853f97e7687b.jpg",
+    "source_label": "dataset/valid/labels/Soochi-4-_jpg.rf.d730689e1aa26fe5970c853f97e7687b.txt",
+    "idealAngles": {
+      "thumb": 70,
+      "index": 180,
+      "middle": 120,
+      "ring": 120,
+      "pinky": 120
+    }
+  },
+  {
+    "id": 23,
+    "name": "Tamrachud",
+    "meaning": "Copper crested cock",
+    "usage": "Bird, sunrise, alertness",
+    "history": "A crest-like shape with a lifted, animated hand line.",
+    "image": "/static/mudras/23-tamrachud.jpg",
+    "source_image": "dataset/valid/images/yt-jSU83TH3qsM-0014_jpg.rf.2060bce2adfaa903631558c25d79dedc.jpg",
+    "source_label": "dataset/valid/labels/yt-jSU83TH3qsM-0014_jpg.rf.2060bce2adfaa903631558c25d79dedc.txt",
+    "idealAngles": {
+      "thumb": 50,
+      "index": 160,
+      "middle": 160,
+      "ring": 160,
+      "pinky": 80
+    }
+  },
+  {
+    "id": 24,
+    "name": "Tripataka",
+    "meaning": "Three flags",
+    "usage": "Crown, tree, flame, ornament",
+    "history": "A classic gesture with one finger folded for a tri-pronged look.",
+    "image": "/static/mudras/24-tripataka.jpg",
+    "source_image": "dataset/valid/images/yt-cbLIch6tYvI-0005_jpg.rf.c1ec5415c82a80d61de7ae8f0d518ebf.jpg",
+    "source_label": "dataset/valid/labels/yt-cbLIch6tYvI-0005_jpg.rf.c1ec5415c82a80d61de7ae8f0d518ebf.txt",
+    "idealAngles": {
+      "thumb": 35,
+      "index": 180,
+      "middle": 180,
+      "ring": 110,
+      "pinky": 180
+    }
+  },
+  {
+    "id": 25,
+    "name": "Trishool",
+    "meaning": "Trident",
+    "usage": "Trident, power, divine symbol",
+    "history": "A pointed, powerful gesture used to symbolize a trident.",
+    "image": "/static/mudras/25-trishool.jpg",
+    "source_image": "dataset/valid/images/yt-jSU83TH3qsM-0029_jpg.rf.cbb1f7f4903da05c626a50b29bc6d4fa.jpg",
+    "source_label": "dataset/valid/labels/yt-jSU83TH3qsM-0029_jpg.rf.cbb1f7f4903da05c626a50b29bc6d4fa.txt",
+    "idealAngles": {
+      "thumb": 60,
+      "index": 85,
+      "middle": 85,
+      "ring": 85,
+      "pinky": 85
+    }
+  }
+]

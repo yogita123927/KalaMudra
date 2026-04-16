@@ -5,80 +5,272 @@ class KalaMudra {
         this.video = document.getElementById('video');
         this.canvas = document.getElementById('canvas');
         this.ctx = this.canvas.getContext('2d');
-        this.hands = new Hands({locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});
+        this.hands = new Hands({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}` });
         this.camera = null;
-        this.progress = JSON.parse(localStorage.getItem('kalamudraProgress')) || {};
+        this.currentUser = null;
+        this.lastEvaluationAt = 0;
+        this.evaluationInFlight = false;
+        this.latestFeedback = null;
+
+        this.loginScreen = document.getElementById('loginScreen');
+        this.dashboard = document.getElementById('dashboard');
+        this.loginEmail = document.getElementById('loginEmail');
+        this.loginPassword = document.getElementById('loginPassword');
+        this.submitLogin = document.getElementById('submitLogin');
+        this.loginMessage = document.getElementById('loginMessage');
+        this.logoutBtn = document.getElementById('logoutBtn');
+        this.accountWelcome = document.getElementById('accountWelcome');
+        this.accountInfo = document.getElementById('accountInfo');
+        this.feedbackSummary = document.getElementById('feedbackSummary');
+        this.feedbackList = document.getElementById('feedbackList');
+        this.practiceFeedback = document.getElementById('practiceFeedback');
+
         this.init();
     }
 
     async init() {
-        await this.loadMudras();
+        await Promise.all([this.loadMudras(), this.loadSession()]);
         this.bindEvents();
-        this.renderMudraLibrary();
-        this.renderProgress();
         this.setupHands();
+        this.renderMudraHistory();
+        this.renderAccount();
+        this.renderFeedback();
+
+        if (this.currentUser) {
+            this.showDashboard();
+            this.switchPage('login');
+        } else {
+            this.showLoginScreen();
+        }
     }
 
     async loadMudras() {
-        const response = await fetch('mudras.json');
+        const response = await fetch('/api/mudras');
         this.mudras = await response.json();
     }
 
+    async loadSession() {
+        try {
+            const response = await fetch('/api/me');
+            if (!response.ok) {
+                this.currentUser = null;
+                return;
+            }
+            const data = await response.json();
+            this.currentUser = {
+                username: data.username,
+                displayName: data.displayName,
+                summary: data.summary,
+                progress: data.progress,
+                feedback: data.feedback
+            };
+            this.latestFeedback = data.feedback?.[0] || null;
+        } catch {
+            this.currentUser = null;
+        }
+    }
+
     bindEvents() {
-        // Navigation
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelector('.nav-btn.active').classList.remove('active');
-                e.target.classList.add('active');
-                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-                document.getElementById(e.target.id.replace('Btn', '')).classList.add('active');
+        this.submitLogin.addEventListener('click', () => this.handleLogin());
+        this.logoutBtn.addEventListener('click', () => this.handleLogout());
+
+        [this.loginEmail, this.loginPassword].forEach(input => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    this.handleLogin();
+                }
             });
         });
 
-        // Search
-        document.getElementById('searchInput').addEventListener('input', (e) => this.filterMudras(e.target.value));
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => this.switchPage(e.currentTarget.dataset.target));
+        });
 
-        // Modal
+        document.getElementById('searchInput').addEventListener('input', (e) => this.renderMudraHistory(e.target.value));
+
         document.getElementById('mudraModal').querySelector('.close').addEventListener('click', () => {
             document.getElementById('mudraModal').style.display = 'none';
         });
 
         document.getElementById('practiceFromModal').addEventListener('click', () => {
+            if (!this.currentMudra) {
+                return;
+            }
             this.selectMudraForPractice(this.currentMudra);
             document.getElementById('mudraModal').style.display = 'none';
-            document.getElementById('practice').classList.add('active');
-            document.querySelector('#practiceBtn').classList.add('active');
-            document.querySelector('.nav-btn.active')?.classList.remove('active');
+            this.switchPage('practice');
+        });
+
+        document.getElementById('startPractice').addEventListener('click', async () => {
+            if (!this.currentMudra) {
+                alert('Please choose a mudra first.');
+                return;
+            }
+            if (!this.currentUser) {
+                alert('Please sign in first.');
+                this.showLoginScreen();
+                return;
+            }
+            await this.startCamera();
+            document.getElementById('startPractice').style.display = 'none';
+            document.getElementById('retryBtn').style.display = 'inline-block';
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', () => {
+            this.practiceFeedback.textContent = '';
+            document.getElementById('result').innerHTML = '';
+            if (this.camera) this.camera.start();
         });
     }
 
-    renderMudraLibrary(filter = '') {
+    async handleLogin() {
+        const email = this.loginEmail.value.trim();
+        const password = this.loginPassword.value;
+
+        if (!email || !password) {
+            this.loginMessage.textContent = 'Please enter both email and password.';
+            return;
+        }
+
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            this.loginMessage.textContent = 'Please enter a valid email address.';
+            return;
+        }
+
+        if (!/^\d{6}$/.test(password)) {
+            this.loginMessage.textContent = 'Password must be exactly 6 digits.';
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                this.loginMessage.textContent = data.error || 'Login failed.';
+                return;
+            }
+
+            this.currentUser = {
+                username: data.username,
+                displayName: data.displayName,
+                summary: data.summary
+            };
+            this.latestFeedback = null;
+            this.loginMessage.textContent = '';
+            await this.refreshDashboardData();
+            this.showDashboard();
+            this.switchPage('login');
+        } catch {
+            this.loginMessage.textContent = 'Unable to reach the server.';
+        }
+    }
+
+    async handleLogout() {
+        await fetch('/api/logout', { method: 'POST' });
+        this.currentUser = null;
+        this.latestFeedback = null;
+        this.loginPassword.value = '';
+        this.loginMessage.textContent = 'Signed out.';
+        this.renderAccount();
+        this.renderFeedback();
+        this.showLoginScreen();
+    }
+
+    showLoginScreen() {
+        this.loginScreen.classList.add('active');
+        this.dashboard.classList.add('hidden');
+        this.dashboard.classList.remove('active');
+    }
+
+    showDashboard() {
+        this.loginScreen.classList.remove('active');
+        this.dashboard.classList.remove('hidden');
+        this.dashboard.classList.add('active');
+    }
+
+    switchPage(target) {
+        if (!target) return;
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.target === target);
+        });
+
+        document.querySelectorAll('#dashboard .page').forEach(page => {
+            page.classList.toggle('active', page.id === target);
+        });
+
+        if (target === 'history') {
+            this.renderMudraHistory(document.getElementById('searchInput').value);
+        } else if (target === 'feedback') {
+            this.renderFeedback();
+        } else if (target === 'login') {
+            this.renderAccount();
+        }
+    }
+
+    async refreshDashboardData() {
+        if (!this.currentUser) {
+            return;
+        }
+
+        const response = await fetch('/api/progress');
+        if (!response.ok) {
+            return;
+        }
+
+        const data = await response.json();
+        this.currentUser.summary = data.summary;
+        this.currentUser.progress = data.progress;
+        this.currentUser.feedback = data.feedback;
+        this.latestFeedback = data.feedback?.[0] || this.latestFeedback;
+        this.renderAccount();
+        this.renderFeedback();
+    }
+
+    renderAccount() {
+        if (!this.currentUser) {
+            this.accountWelcome.textContent = 'Not signed in.';
+            this.accountInfo.textContent = 'Use the login page to access your dashboard.';
+            this.logoutBtn.style.display = 'none';
+            return;
+        }
+
+        const summary = this.currentUser.summary || { attempts: 0, successes: 0, success_rate: 0 };
+        this.accountWelcome.textContent = `Welcome, ${this.currentUser.displayName}.`;
+        this.accountInfo.textContent = `Attempts: ${summary.attempts} | Successes: ${summary.successes} | Success rate: ${summary.success_rate}%`;
+        this.logoutBtn.style.display = 'inline-block';
+    }
+
+    renderMudraHistory(filter = '') {
         const list = document.getElementById('mudraList');
+        const query = filter.toLowerCase();
         list.innerHTML = this.mudras
-            .filter(mudra => mudra.name.toLowerCase().includes(filter.toLowerCase()))
+            .filter(mudra => mudra.name.toLowerCase().includes(query))
             .map(mudra => `
                 <div class="mudra-card" data-id="${mudra.id}">
-                    <img src="${mudra.image}" alt="${mudra.name}" onerror="this.src='https://via.placeholder.com/300x200/8B0000/FFF8DC?text=${mudra.name}'">
-                    <h3>${mudra.name}</h3>
-                    <p>${mudra.meaning}</p>
+                    <img src="${mudra.image}" alt="${mudra.name}" onerror="this.src='https://via.placeholder.com/300x200/8B0000/FFF8DC?text=${encodeURIComponent(mudra.name)}'">
+                    <div class="mudra-card-body">
+                        <h3>${mudra.name}</h3>
+                        <p class="mudra-meaning">${mudra.meaning}</p>
+                        <p class="mudra-history">${mudra.history}</p>
+                    </div>
                 </div>
             `).join('');
 
-        // Card clicks
         document.querySelectorAll('.mudra-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const id = card.dataset.id;
-                this.showMudraDetails(id);
-            });
+            card.addEventListener('click', () => this.showMudraDetails(card.dataset.id));
         });
     }
 
-    filterMudras(query) {
-        this.renderMudraLibrary(query);
-    }
-
     showMudraDetails(id) {
-        this.currentMudra = this.mudras.find(m => m.id === id);
+        this.currentMudra = this.mudras.find(m => String(m.id) === String(id));
+        if (!this.currentMudra) return;
+
         document.getElementById('modalImg').src = this.currentMudra.image;
         document.getElementById('modalName').textContent = this.currentMudra.name;
         document.getElementById('modalMeaning').textContent = this.currentMudra.meaning;
@@ -92,8 +284,9 @@ class KalaMudra {
         document.getElementById('practiceTitle').textContent = `Practice: ${mudra.name}`;
         document.getElementById('startPractice').style.display = 'block';
         document.getElementById('retryBtn').style.display = 'none';
-        document.getElementById('feedback').textContent = '';
+        this.practiceFeedback.textContent = '';
         document.getElementById('result').innerHTML = '';
+        this.practiceFeedback.textContent = `Ready to practice ${mudra.name}.`;
     }
 
     async setupHands() {
@@ -113,13 +306,13 @@ class KalaMudra {
             this.video.srcObject = stream;
             this.camera = new Camera(this.video, {
                 onFrame: async () => {
-                    await this.hands.send({image: this.video});
+                    await this.hands.send({ image: this.video });
                 },
                 width: 640,
                 height: 480
             });
             this.camera.start();
-        } catch (err) {
+        } catch {
             alert('Camera access denied. Please allow camera permission.');
         }
     }
@@ -130,110 +323,110 @@ class KalaMudra {
         this.canvas.width = this.video.videoWidth;
         this.canvas.height = this.video.videoHeight;
 
-        if (results.multiHandLandmarks && results.multiHandedness) {
-            for (let i = 0; i < results.multiHandLandmarks.length; i++) {
-                const landmarks = results.multiHandLandmarks[i];
-                const handedness = results.multiHandedness[i];
-
-                // Draw landmarks
-                drawConnectors(this.ctx, landmarks, HAND_CONNECTIONS, {color: '#DAA520', lineWidth: 3});
-                drawLandmarks(this.ctx, landmarks, {color: '#FF9933', lineWidth: 2});
-
-                // Analyze angles if practicing
-                if (this.currentMudra) {
-                    this.analyzeMudra(landmarks);
-                }
+        if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+            const landmarks = results.multiHandLandmarks[0];
+            drawConnectors(this.ctx, landmarks, HAND_CONNECTIONS, { color: '#DAA520', lineWidth: 3 });
+            drawLandmarks(this.ctx, landmarks, { color: '#FF9933', lineWidth: 2 });
+            if (this.currentMudra && this.currentUser) {
+                this.evaluateMudra(landmarks);
             }
         }
+
         this.ctx.restore();
     }
 
-    analyzeMudra(landmarks) {
-        const angles = this.calculateFingerAngles(landmarks);
-        let totalError = 0;
-        let errors = [];
+    async evaluateMudra(landmarks) {
+        const now = Date.now();
+        if (this.evaluationInFlight || now - this.lastEvaluationAt < 700) {
+            return;
+        }
 
-        Object.keys(this.currentMudra.idealAngles).forEach(finger => {
-            const diff = Math.abs(angles[finger] - this.currentMudra.idealAngles[finger]);
-            totalError += diff;
-            if (diff > 15) {  // Threshold for error
-                errors.push(`${finger}: ${Math.round(diff)}° off`);
+        this.evaluationInFlight = true;
+        this.lastEvaluationAt = now;
+
+        try {
+            const response = await fetch('/api/evaluate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    mudra_id: this.currentMudra.id,
+                    landmarks
+                })
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                this.practiceFeedback.textContent = data.error || 'Evaluation failed.';
+                return;
             }
-        });
 
-        const avgError = totalError / Object.keys(this.currentMudra.idealAngles).length;
-        document.getElementById('feedback').textContent = `Avg Error: ${Math.round(avgError)}°`;
+            this.latestFeedback = {
+                text: data.feedback,
+                status: data.status,
+                score: data.score
+            };
 
-        if (avgError < 15) {
-            document.getElementById('result').innerHTML = '<div class="result correct">✅ Perfect! Mudra Correct.</div>';
-            this.updateProgress(this.currentMudra.id, 'success');
-        } else if (avgError < 30) {
-            document.getElementById('result').innerHTML = `<div class="result incorrect">⚠️ Close! Errors: ${errors.join(', ')}</div>`;
-        } else {
-            document.getElementById('result').innerHTML = `<div class="result incorrect">❌ Incorrect. Try again.</div>`;
+            this.practiceFeedback.textContent = `Avg Error: ${data.score} deg | Error: ${data.error_percentage}%`;
+
+            if (data.status === 'success') {
+                document.getElementById('result').innerHTML = `<div class="result correct">${data.feedback}</div>`;
+            } else if (data.status === 'warning') {
+                document.getElementById('result').innerHTML = `<div class="result incorrect">${data.feedback}</div>`;
+            } else {
+                document.getElementById('result').innerHTML = `<div class="result incorrect">${data.feedback}</div>`;
+            }
+
+            this.currentUser.summary = data.summary;
+            this.currentUser.progress = data.progress;
+            this.currentUser.feedback = data.feedbackItems;
+            this.currentUser.email = data.username || this.currentUser.email;
+            await this.refreshDashboardData();
+            this.renderFeedback();
+        } catch {
+            this.practiceFeedback.textContent = 'Unable to evaluate practice right now.';
+        } finally {
+            this.evaluationInFlight = false;
         }
     }
 
-    calculateFingerAngles(landmarks) {
-        const lm = landmarks.map(p => ({x: p.x * this.canvas.width, y: p.y * this.canvas.height}));
-        
-        // Simplified angle calc for fingers (PIP joints)
-        // Thumb (4-3-2), Index(8-6-5), etc. using atan2
-        function angleAt(i1, i2, i3) {
-            const v1 = {x: lm[i1].x - lm[i2].x, y: lm[i1].y - lm[i2].y};
-            const v2 = {x: lm[i3].x - lm[i2].x, y: lm[i3].y - lm[i2].y};
-            const dot = v1.x * v2.x + v1.y * v2.y;
-            const det = v1.x * v2.y - v1.y * v2.x;
-            return (Math.atan2(det, dot) * 180 / Math.PI + 360) % 360;
+    renderFeedback() {
+        const summary = this.feedbackSummary;
+        const list = this.feedbackList;
+
+        if (!this.currentUser) {
+            summary.innerHTML = '<div class="progress-item"><p>Sign in to see your practice feedback.</p></div>';
+            list.innerHTML = '';
+            return;
         }
 
-        return {
-            thumb: angleAt(4, 3, 2),
-            index: angleAt(8, 6, 5),
-            middle: angleAt(12, 10, 9),
-            ring: angleAt(16, 14, 13),
-            pinky: angleAt(20, 18, 17)
-        };
+        const data = this.currentUser.summary || { attempts: 0, successes: 0, success_rate: 0 };
+        summary.innerHTML = `
+            <div class="progress-item">
+                <h3>${this.currentUser.displayName}</h3>
+                <p>Attempts: ${data.attempts} | Successes: ${data.successes} | Success rate: ${data.success_rate}%</p>
+                <p><strong>Latest:</strong> ${this.latestFeedback?.feedback || this.latestFeedback?.text || 'No feedback yet.'}</p>
+            </div>
+        `;
+
+        const feedbackItems = this.currentUser.feedback || [];
+        list.innerHTML = feedbackItems.length
+            ? feedbackItems.map(item => `
+                <div class="progress-item">
+                    <h3>${this.getMudraName(item.mudra_id)}</h3>
+                    <p>Status: ${item.status}</p>
+                    <p>Score: ${Number(item.score).toFixed(1)} deg</p>
+                    <p>${item.feedback}</p>
+                </div>
+            `).join('')
+            : '<p>No feedback yet. Try a practice session.</p>';
     }
 
-    updateProgress(mudraId, result) {
-        if (!this.progress[mudraId]) this.progress[mudraId] = { attempts: 0, successes: 0 };
-        this.progress[mudraId].attempts++;
-        if (result === 'success') this.progress[mudraId].successes++;
-        localStorage.setItem('kalamudraProgress', JSON.stringify(this.progress));
-        this.renderProgress();
-    }
-
-    renderProgress() {
-        const list = document.getElementById('progressList');
-        list.innerHTML = Object.entries(this.progress)
-            .map(([id, data]) => {
-                const mudra = this.mudras.find(m => m.id === id);
-                const successRate = ((data.successes / data.attempts) * 100).toFixed(1);
-                return `
-                    <div class="progress-item">
-                        <h3>${mudra ? mudra.name : id}</h3>
-                        <p>Attempts: ${data.attempts} | Success: ${successRate}%</p>
-                    </div>
-                `;
-            }).join('') || '<p>No practice sessions yet. Start practicing!</p>';
+    getMudraName(mudraId) {
+        const mudra = this.mudras.find(item => String(item.id) === String(mudraId));
+        return mudra ? mudra.name : `Mudra ${mudraId}`;
     }
 }
 
-// Event listeners for practice buttons
 document.addEventListener('DOMContentLoaded', () => {
-    const app = new KalaMudra();
-
-    document.getElementById('startPractice').addEventListener('click', () => {
-        app.selectMudraForPractice(app.currentMudra);
-        app.startCamera();
-        document.getElementById('startPractice').style.display = 'none';
-        document.getElementById('retryBtn').style.display = 'inline-block';
-    });
-
-    document.getElementById('retryBtn').addEventListener('click', () => {
-        document.getElementById('feedback').textContent = '';
-        document.getElementById('result').innerHTML = '';
-        if (app.camera) app.camera.start();  // Restart frame processing
-    });
+    new KalaMudra();
 });

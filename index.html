@@ -14,61 +14,87 @@
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
+    <header class="hero">
         <h1>🌺 KalaMudra 🌺</h1>
         <p>An Interactive Platform for Kathak Mudras</p>
     </header>
-    
-    <nav>
-        <button id="libraryBtn" class="nav-btn active">Mudra Library</button>
-        <button id="practiceBtn" class="nav-btn">Practice Mode</button>
-        <button id="progressBtn" class="nav-btn">Progress</button>
-    </nav>
-    
-    <main>
-        <!-- Mudra Library -->
-        <section id="library" class="page active">
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="Search mudras...">
-            </div>
-            <div id="mudraList" class="mudra-grid"></div>
-        </section>
-        
-        <!-- Mudra Details Modal -->
-        <div id="mudraModal" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <img id="modalImg" src="" alt="">
-                <h2 id="modalName"></h2>
-                <p id="modalMeaning"></p>
-                <p id="modalUsage"></p>
-                <p id="modalHistory"></p>
-                <button id="practiceFromModal">Practice This Mudra</button>
-            </div>
+
+    <section id="loginScreen" class="login-screen active">
+        <div class="login-card">
+            <h2>Sign In</h2>
+            <p>Use your email and a 6-digit password to open your dashboard.</p>
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="name@example.com" autocomplete="email">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="6-digit password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+            <button id="submitLogin" type="button">Sign in</button>
+            <p id="loginMessage" class="form-message"></p>
         </div>
-        
-        <!-- Practice Mode -->
-        <section id="practice" class="page">
-            <div class="practice-header">
-                <h2 id="practiceTitle">Select a Mudra to Practice</h2>
-                <button id="startPractice">Start Practice</button>
-                <button id="retryBtn" style="display:none;">Retry</button>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+        <nav class="dashboard-nav">
+            <button class="nav-btn active" data-target="login">Login</button>
+            <button class="nav-btn" data-target="history">Mudra History</button>
+            <button class="nav-btn" data-target="practice">Practice Mode</button>
+            <button class="nav-btn" data-target="feedback">Feedback</button>
+        </nav>
+
+        <main>
+            <section id="login" class="page active">
+                <div class="account-card">
+                    <h2>Account</h2>
+                    <p id="accountWelcome">Not signed in.</p>
+                    <p id="accountInfo"></p>
+                    <button id="logoutBtn" type="button">Sign out</button>
+                </div>
+            </section>
+
+            <section id="history" class="page">
+                <div class="page-intro">
+                    <h2>Mudra History</h2>
+                    <p>All 26 Asamyukta Hasta Mudras from your curated dataset, with image, name, and history.</p>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search mudras...">
+                </div>
+                <div id="mudraList" class="mudra-grid"></div>
+            </section>
+
+            <div id="mudraModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <img id="modalImg" src="" alt="">
+                    <h2 id="modalName"></h2>
+                    <p id="modalMeaning"></p>
+                    <p id="modalUsage"></p>
+                    <p id="modalHistory"></p>
+                    <button id="practiceFromModal">Practice This Mudra</button>
+                </div>
             </div>
-            <div class="video-container">
-                <video id="video" autoplay playsinline></video>
-                <canvas id="canvas"></canvas>
-                <div id="feedback" class="feedback"></div>
-            </div>
-            <div id="result" class="result"></div>
-        </section>
-        
-        <!-- Progress -->
-        <section id="progress" class="page">
-            <h2>Your Progress</h2>
-            <div id="progressList"></div>
-        </section>
-    </main>
-    
+
+            <section id="practice" class="page">
+                <div class="practice-header">
+                    <h2 id="practiceTitle">Select a Mudra to Practice</h2>
+                    <button id="startPractice">Start Practice</button>
+                    <button id="retryBtn" style="display:none;">Retry</button>
+                </div>
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div id="practiceFeedback" class="feedback"></div>
+                </div>
+                <div id="result" class="result"></div>
+            </section>
+
+            <section id="feedback" class="page">
+                <h2>Feedback</h2>
+                <div id="feedbackSummary" class="feedback-summary"></div>
+                <div id="feedbackList" class="feedback-list"></div>
+            </section>
+        </main>
+    </section>
+
     <script src="script.js"></script>
 </body>
 </html>
